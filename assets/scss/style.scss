@@ -1,0 +1,88 @@
+@charset "UTF-8";
+@import "./util";
+@import "./base/";
+@import "./layout";
+
+$img-url: "../img/content";
+$ico-url: "../img/icon";
+
+.wrap{word-break: keep-all;}
+
+.sec-tit{margin-bottom: 50px;}
+.sec-tit .tit{font-size: 56px; font-weight: 600;}
+.sec-tit .desc{font-size: 28px;}
+
+// btn
+[class*="btn"]{}
+.btn.text{font-size: 18px; font-weight: 700; text-decoration: underline;}
+
+//ico
+[class*="icon-"]::before{content: ''; display: block; background-repeat: no-repeat; background-size: 100% auto; background-position: center;}
+.icon{
+	$link-icons: 'figma', 'photoshop', 'illust';
+
+	@each $icon in $link-icons{
+		&-#{$icon}::before{
+			width: 72px;
+			height: 72px;
+			background-image: url('#{$ico-url}/icon-#{$icon}.png');
+		}
+	}
+
+    // @for $i from 1 through 4 {
+    //     $idx : if($i < 10, '0#{$i}', '#{$i}');
+    //     $name: 'value';
+
+    //     &-#{$name}#{$idx}::before{
+    //         margin: 0 auto 20px;
+    //         width: 112px;
+    //         height: 112px;
+    //         background-image: url('#{$ico-url}/icon-#{$name}#{$idx}.png');
+    //     }
+    // }
+}
+
+// section
+.sec-kv{}
+.sec-kv .tit{margin: 100px auto 50px; width: 985px; font-size: 56px; font-weight: 600;}
+
+
+.sec-01{}
+.sec-01 .thumb-list .item{display: flex; align-items: flex-end; margin-bottom: 260px;}
+.sec-01 .thumb-list .item:nth-child(2n) .img-wrap{order: 1;}
+.sec-01 .thumb-list .item:last-child{margin-bottom: 0;}
+.sec-01 .thumb-list .item .img-wrap{flex-shrink: 0; width: 42.7%;}
+.sec-01 .thumb-list .item .info-wrap{display: flex; flex-direction: column; gap: 50px; padding: 0  16.7% 0 7.8%; width: 57.3%;}
+.sec-01 .thumb-list .item .info-wrap .txt-wrap .sec-tit{font-family: $montserrat; font-size: 56px;}
+.sec-01 .thumb-list .item .info-wrap .txt-wrap .sub-tit{font-size: 18px;}
+.sec-01 .thumb-list .item .info-wrap .txt-wrap .desc{margin-top: 20px; font-size: 18px; color: #444;}
+.sec-01 .thumb-list .item .info-wrap .product-list{display: flex;}
+.sec-01 .thumb-list .item .info-wrap .product-list > li{text-align: center;}
+.sec-01 .thumb-list .item .info-wrap .product-list > li .thumb-img{position: relative; margin-bottom: 10px; width: 210px;}
+.sec-01 .thumb-list .item .info-wrap .product-list > li .thumb-img::before{content: ''; display: block; padding-top: 100%;}
+.sec-01 .thumb-list .item .info-wrap .product-list > li .thumb-img img{position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);}
+
+
+.sec-02{}
+
+
+
+@media (max-width: 1400px) {
+
+}
+
+@media (max-width: 1200px) {
+
+}
+
+@media (max-width: 1000px) {
+
+}
+
+@media (max-width: 750px) {
+
+}
+
+@media (max-width: 375px) {
+
+}
